@@ -1,18 +1,12 @@
 {
-  "builds": [
+  "rewrites": [
     {
-      "src": "api/index.py",
-      "use": "@vercel/python",
-      "config": { "maxDuration": 60 }
+      "source": "/api/(.*)",
+      "destination": "/api/index.py"
     },
     {
-      "src": "static/**",
-      "use": "@vercel/static"
+      "source": "/(.*)",
+      "destination": "/static/index.html"
     }
-  ],
-  "routes": [
-    { "src": "/api/(.*)", "dest": "api/index.py" },
-    { "src": "/", "dest": "static/index.html" },
-    { "src": "/(.*)", "dest": "static/$1" }
   ]
 }
